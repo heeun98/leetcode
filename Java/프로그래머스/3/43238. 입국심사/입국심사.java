@@ -2,30 +2,39 @@ import java.util.*;
 
 class Solution {
     public long solution(int n, int[] times) {
-      
-        long lo = 1;
-        long hi = (long)1_000_000_000 * 100_000;
+        long answer = 0;
         
-        while (lo < hi) {
+        Arrays.sort(times);
+        
+        int min = times[0];
+        int max = times[1];
+        
+        
+        long maxTime = (long) n * max;
+        long minTime = 1;
+        
+        
+        while (minTime < maxTime) {
+            long mid = (maxTime + minTime) / 2;
             
-            long mid = (lo + hi) / 2;
-            
-            if (predicate(mid, n, times)) hi = mid;
-            else lo = mid + 1;
-            
+            if (op(mid, times, n)) { // 전부 가능
+                maxTime = mid;
+            } else {
+                minTime = mid + 1;
+            }
         }
-        return lo;
+        return minTime;
     }
     
-    
-    public boolean predicate(long mid, int n, int[] times) {
-        
-        long sum = 0;
-        for (int i = 0; i < times.length; i++) {
-            sum += (mid / times[i]);
+    public boolean op(long mid, int[] times, int n) {
+        long count = 0;
+        for (int t : times) {
+            count += (mid / t);
+        }
+        if (count >= n) {
+            return true;
         }
         
-        if (sum >= n) return true;
         return false;
     }
 }
