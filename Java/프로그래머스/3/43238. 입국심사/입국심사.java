@@ -12,8 +12,6 @@ class Solution {
         
         long maxTime = (long) n * max;
         long minTime = 1;
-        
-        
         while (minTime < maxTime) {
             long mid = (maxTime + minTime) / 2;
             
@@ -22,6 +20,8 @@ class Solution {
             } else {
                 minTime = mid + 1;
             }
+            
+            
         }
         return minTime;
     }
